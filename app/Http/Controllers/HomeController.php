@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 
@@ -24,7 +25,14 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('admin.dashboard.index');
+        $users = User::paginate(50);
+        return view('admin.dashboard.index', compact('users'));
+    }
+
+    public function showMap($id)
+    {
+        $user = User::findOrFail($id);
+        return view('admin.dashboard.map', compact('user'));
     }
 
     public function clearCache()

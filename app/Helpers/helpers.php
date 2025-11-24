@@ -183,3 +183,12 @@ function createMpdfInstance(string $format = 'A4', string $orientation = 'L'): M
         'default_font' => 'siyamrupali',
     ]);
 }
+
+function apiResponse($status, $message, $data = null, $statusCode = 200)
+{
+    return response()->json([
+        'status'  => $status,
+        'message' => $message,
+        'data'    => $data,
+    ], $statusCode);
+}
